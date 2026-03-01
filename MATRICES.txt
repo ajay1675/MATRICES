@@ -1,0 +1,276 @@
+Matrix Row Sum
+
+import java.util.*;
+
+public class MatrixRowSum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int[][] arr = new int[r][c];
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                arr[i][j] = sc.nextInt();
+
+        for (int i = 0; i < r; i++) {
+            int sum = 0;
+            for (int j = 0; j < c; j++)
+                sum += arr[i][j];
+            System.out.println(sum);
+        }
+    }
+}
+
+Matrix Column Sum
+
+import java.util.*;
+
+public class MatrixColumnSum {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int[][] arr = new int[r][c];
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                arr[i][j] = sc.nextInt();
+
+        for (int j = 0; j < c; j++) {
+            int sum = 0;
+            for (int i = 0; i < r; i++)
+                sum += arr[i][j];
+            System.out.println(sum);
+        }
+    }
+}
+
+Sum of Two Matrices
+
+import java.util.*;
+
+public class SumOfMatrices {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+
+        int[][] a = new int[r][c];
+        int[][] b = new int[r][c];
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                a[i][j] = sc.nextInt();
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                b[i][j] = sc.nextInt();
+
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++)
+                System.out.print((a[i][j] + b[i][j]) + " ");
+            System.out.println();
+        }
+    }
+}
+
+Transpose Matrix
+
+import java.util.*;
+
+public class TransposeMatrix {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int[][] arr = new int[r][c];
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                arr[i][j] = sc.nextInt();
+
+        for (int j = 0; j < c; j++) {
+            for (int i = 0; i < r; i++)
+                System.out.print(arr[i][j] + " ");
+            System.out.println();
+        }
+    }
+}
+
+Sparse Matrix
+
+import java.util.*;
+
+public class SparseMatrix {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int[][] arr = new int[r][c];
+
+        int zero = 0, nonZero = 0;
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++) {
+                arr[i][j] = sc.nextInt();
+                if (arr[i][j] == 0)
+                    zero++;
+                else
+                    nonZero++;
+            }
+
+        if (zero > nonZero)
+            System.out.println("Sparse Matrix");
+        else
+            System.out.println("Not Sparse Matrix");
+    }
+}
+
+Rotation of Matrix (90 Degree Clockwise)
+
+import java.util.*;
+
+public class RotationMatrix {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] arr = new int[n][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                arr[i][j] = sc.nextInt();
+
+        for (int j = 0; j < n; j++) {
+            for (int i = n - 1; i >= 0; i--)
+                System.out.print(arr[i][j] + " ");
+            System.out.println();
+        }
+    }
+}
+
+Diagonal Traversal
+
+import java.util.*;
+
+public class DiagonalTraversal {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] arr = new int[n][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                arr[i][j] = sc.nextInt();
+
+        for (int d = 0; d < n; d++) {
+            int i = 0, j = d;
+            while (j >= 0) {
+                System.out.print(arr[i][j] + " ");
+                i++;
+                j--;
+            }
+        }
+    }
+}
+
+Spiral Traversal
+
+import java.util.*;
+
+public class SpiralTraversal {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r = sc.nextInt();
+        int c = sc.nextInt();
+        int[][] arr = new int[r][c];
+
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
+                arr[i][j] = sc.nextInt();
+
+        int top = 0, bottom = r - 1, left = 0, right = c - 1;
+
+        while (top <= bottom && left <= right) {
+            for (int i = left; i <= right; i++)
+                System.out.print(arr[top][i] + " ");
+            top++;
+
+            for (int i = top; i <= bottom; i++)
+                System.out.print(arr[i][right] + " ");
+            right--;
+
+            if (top <= bottom) {
+                for (int i = right; i >= left; i--)
+                    System.out.print(arr[bottom][i] + " ");
+                bottom--;
+            }
+
+            if (left <= right) {
+                for (int i = bottom; i >= top; i--)
+                    System.out.print(arr[i][left] + " ");
+                left++;
+            }
+        }
+    }
+}
+
+Product of Two Matrices
+
+import java.util.*;
+
+public class MatrixProduct {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int r1 = sc.nextInt();
+        int c1 = sc.nextInt();
+        int r2 = sc.nextInt();
+        int c2 = sc.nextInt();
+
+        int[][] a = new int[r1][c1];
+        int[][] b = new int[r2][c2];
+
+        for (int i = 0; i < r1; i++)
+            for (int j = 0; j < c1; j++)
+                a[i][j] = sc.nextInt();
+
+        for (int i = 0; i < r2; i++)
+            for (int j = 0; j < c2; j++)
+                b[i][j] = sc.nextInt();
+
+        int[][] result = new int[r1][c2];
+
+        for (int i = 0; i < r1; i++)
+            for (int j = 0; j < c2; j++)
+                for (int k = 0; k < c1; k++)
+                    result[i][j] += a[i][k] * b[k][j];
+
+        for (int i = 0; i < r1; i++) {
+            for (int j = 0; j < c2; j++)
+                System.out.print(result[i][j] + " ");
+            System.out.println();
+        }
+    }
+}
+
+Trace of Matrix
+
+import java.util.*;
+
+public class TraceMatrix {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int[][] arr = new int[n][n];
+
+        for (int i = 0; i < n; i++)
+            for (int j = 0; j < n; j++)
+                arr[i][j] = sc.nextInt();
+
+        int trace = 0;
+        for (int i = 0; i < n; i++)
+            trace += arr[i][i];
+
+        System.out.println(trace);
+    }
+}
